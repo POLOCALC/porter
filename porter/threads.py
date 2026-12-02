@@ -518,7 +518,7 @@ class PointingController(threading.Thread):
             poi = getattr(self.pc, "poi", None)
             if poi is not None:
                 if self.start_track_flag and not self.start_track_flag_old and self.gimbal_link == "connected":
-                    poi.start_tracking(gimbal=gimbal, gnss_source=self.position, forward_heading=True)
+                    poi.start_tracking(gimbal=gimbal, gnss_source=self.position, uav=uav)
                     logger.info(f"Pointing controller {self.pointing_controller_name} started tracking POI")
                     self.start_track_flag_old = True
                 elif not self.start_track_flag and self.start_track_flag_old:
