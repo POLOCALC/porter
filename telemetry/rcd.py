@@ -114,8 +114,13 @@ def _rc_status() -> tuple:
         uav = health.get("UAV", {})
         if isinstance(uav, dict) and uav.get("rtk") is not None:
             parts.append(f"RTK {uav['rtk']}")
-        if isinstance(uav, dict) and uav.get("bat") is not None:
-            parts.append(f"BAT {uav['bat']}%")
+        gimbal = health.get("Gimbal", {})
+        if isinstance(gimbal, dict) and isinstance(gimbal.get("yaw"), (int, float)):
+            parts.append(f"YAW {gimbal['yaw']:+.1f}")
+        if isinstance(gimbal, dict) and isinstance(gimbal.get("pitch"), (int, float)):
+            parts.append(f"PITCH {gimbal['pitch']:+.1f}")
+        if isinstance(gimbal, dict) and isinstance(gimbal.get("roll"), (int, float)):
+            parts.append(f"ROLL {gimbal['roll']:+.1f}")
         poi_info = health.get("POI", {})
         if isinstance(poi_info, dict) and poi_info.get("tracking"):
             poi = True
