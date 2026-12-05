@@ -1,0 +1,6 @@
+# altitude: WGS84 ellipsoidal height in metres (FYI: pymap3d expects ellipsoidal, not MSL)
+targets:
+  SAT_P1:  {latitude: -22.960071548, longitude: -67.788385346, altitude: 5181.882}
+  SAT_P2:  {latitude: -22.960070038, longitude: -67.788161047, altitude: 5181.887}
+  CLASS_1: {latitude: -22.95971064,  longitude: -67.787287217, altitude: 5180.997}
+  CLASS_2: {latitude: -22.95978764,  longitude: -67.78720235,  altitude: 5180.973}
