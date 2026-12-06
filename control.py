@@ -117,7 +117,31 @@ def main():
     with open(config_path, "r") as cfg:
         config = yaml.safe_load(cfg)
         logger.info(f"Loaded configuration {config_file}")
-    
+
+    # POI target chosen on the RC (telemetry/rcd.py): replaces the coordinates in pointing_controller.poi
+    try:
+        with open("/tmp/porter_poi_target") as f:
+            target = f.read().strip()
+        os.remove("/tmp/porter_poi_target")
+    except FileNotFoundError:
+        target = "default"
+    poi = (config.get("pointing_controller") or {}).get("poi")
+    if poi is not None and target != "default":
+        with open(os.path.join(path, "config", "poi", "targets.yml")) as f:
+            poi.update(yaml.safe_load(f)["targets"][target], name=target)
+        logger.info(f"POI target {target} chosen on the RC: {poi}")
+
+    # saving the coordinates of the POI used in this run to poi.yml in the data directory
+    if poi is not None and all(k in poi for k in ("latitude", "longitude", "altitude")):
+        poi_path = os.path.join(working_data_directory, "poi.yml")
+        with open(poi_path, "w") as f:
+            yaml.safe_dump({"name":      poi.get("name"),
+                            "latitude":  poi["latitude"],
+                            "longitude": poi["longitude"],
+                            "altitude":  poi["altitude"],
+                            "source":    "rc" if target != "default" else "config"}, f, sort_keys=False)
+        logger.info(f"Saved POI {poi.get('name')} to {poi_path}")
+
     # saving a copy of the config file in the data directory
     config_path_copy = os.path.join(working_data_directory, os.path.basename(config_file))
     with open(config_path_copy, "w") as cfg:

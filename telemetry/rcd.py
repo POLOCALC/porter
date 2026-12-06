@@ -158,6 +158,8 @@ def _rc_command(sock, lock, line: str) -> None:
     def run():
         action = words[0]
         if action == "start":
+            with open("/tmp/porter_poi_target", "w") as f:      # read (and deleted) by control.py
+                f.write(words[2] if len(words) > 2 else "default")
             reply = pctrl.porter_start(words[1] if len(words) > 1 else "default")
         elif action == "stop":
             reply = pctrl.porter_stop()
