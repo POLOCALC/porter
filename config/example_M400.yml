@@ -236,7 +236,7 @@ pointing_controller:
     max_distance: 1000.0                                # Maximum distance from the point of interest in meters
     roll_deg: 0.0                                       # Roll angle in degrees
     forward_heading: True                               # True: gimbal yaw follows the drone nose; False: point the gimbal at the POI azimuth
-    max_az_offset: 0.0                                  # Max gimbal yaw from the drone nose when forward_heading is False, in degrees (0-30)
+    max_az_offset: 7.5                                  # Max gimbal yaw from the drone nose when forward_heading is False, in degrees (0-30)
     
 # --- POSITION SOURCE --- #
 # Position source configuration for the Porter telemetry system.
