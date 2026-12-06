@@ -203,9 +203,33 @@ pointing_controller:
 
   poi:
     name: POI                                           # Name of the point of interest
-    latitude: 45.61586326                               # Latitude of the point of interest
-    longitude: 9.16720607                               # Longitude of the point of interest
-    altitude: 197                                       # Altitude of the point of interest in meters
+
+    # Telescope targets (altitude: WGS84 ellipsoidal height). Uncomment one, comment the others.
+    # CLASS 1
+    #latitude: -22.95971064
+    #longitude: -67.787287217
+    #altitude: 5180.997
+
+    # CLASS 2
+    #latitude: -22.95978764
+    #longitude: -67.78720235
+    #altitude: 5180.973
+
+    # SAT P1
+    latitude: -22.960071548                             # Latitude of the point of interest
+    longitude: -67.788385346                            # Longitude of the point of interest
+    altitude: 5181.882                                  # Altitude of the point of interest in meters
+
+    # SAT P2
+    #latitude: -22.960070038
+    #longitude: -67.788161047
+    #altitude: 5181.887
+
+    # SAT P3
+    #latitude: -22.959953947
+    #longitude: -67.787947327
+    #altitude: 5181.911
+
     max_distance: 1000.0                                # Maximum distance from the point of interest in meters
     roll_deg: 0.0                                       # Roll angle in degrees
 
